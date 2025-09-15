@@ -12,4 +12,3 @@ A diagram that is visually similar to a packet tracer network that shows all kno
 
 ## References
 1. Shatri, Kyvete, and Kastriot Buza. The Use of Visualization in Teaching and Learning Process for Developing Critical Thinking of Students, Jan. 2017, www.researchgate.net/publication/318538259_The_Use_of_Visualization_in_Teaching_and_Learning_Process_for_Developing_Critical_Thinking_of_Students. 
-2. 
