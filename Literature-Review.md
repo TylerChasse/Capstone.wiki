@@ -1,3 +1,11 @@
+# Review of Programming Languages for Network Analysis Use
+
+### C
+
+### Rust
+
+### Python
+
 # Review of Current Network Analyzers
 
 Some of the most notable network analyzers currently available include (3 of wireshark, cloudshark, networkminer, fiddler). In this review, we will look into the general usability of these tools, with students and learners in mind. We will look into what features are available and what information is present, how understandable it all is, and specifically, any features that aid those new to the tool. This could include explanations, visualizations, or tutorials. Through this we will identify any gaps that could be filled and where learners could be better accommodated. These reviews will be from our own experiences and findings, as well as from others where available.
