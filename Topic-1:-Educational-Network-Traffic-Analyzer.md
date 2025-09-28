@@ -12,4 +12,4 @@ Analyze the current usability of network traffic analyzers for learners and find
 
 ## References
 1. Shrivastav, Harshada, and Starr Roxanne Hiltz. Information Overload in Technology-Based Education: A Meta-Analysis , aisel.aisnet.org/cgi/viewcontent.cgi?article=1641&context=amcis2013. Accessed 14 Sept. 2025. 
-2. VAN DER LINDE, P.L., et al. A Comparative Study of Three ICT Network Programs Using Usability Testing, 2013, journals.co.za/doi/pdf/10.10520/EJC150360?utm_source=chatgpt.com. 
+2. VAN DER LINDE, P.L., et al. A Comparative Study of Three ICT Network Programs Using Usability Testing, 2013, journals.co.za/doi/pdf/10.10520/EJC150360. 
