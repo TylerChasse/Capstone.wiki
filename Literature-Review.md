@@ -1,7 +1,10 @@
 # Review of Programming Languages for Network Analysis Use
 
 ## C
-
+### Libcrafter
+ [libcrafter](http://code.google.com/p/libcrafter/) Is a library written primarily in C++. It is able to craft or decode packets of most common network protocols, send them on the wire, capture them and match requests and replies. It also claims "to allow the creation of networking tools in a few lines with an interface very similar to Scrapy". <br/>
+### PcapPlusPlus
+[PcapPlusPlus](https://pcapplusplus.github.io/) is another C++ library it allows the capturing and sending of network packets. PcapPlusPlus is designed to be efficient and lightweight allowing for fast speeds with minimum system draw. It also has native support for multiple operating systems like windows, Linux, and apple.
 ## Rust
 
 ## Python
