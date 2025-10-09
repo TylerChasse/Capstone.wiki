@@ -26,9 +26,9 @@ Scapy is a cross-platform Python library that enables packet crafting, capturing
 
 PyShark is a cross-platform wrapper around TShark, the command-line engine of Wireshark. This means that it supports the same protocols and features that Wireshark does, but also means that Wireshark/TShark must be installed. This can make the application heavier and possibly allow for more setup complications. PyShark does not allow for packet creation/injection which may be useful for educational purposes and demos.
 
-### Scapy vs Pyshark
+### Scapy vs PyShark
 
-Scapy may be a better solution for learners because it is lightweight and has an easier setup. It also allows for packet creation/injection which could be useful for teaching purposes. If we find its advanced features to be lacking, we could consider using those tools specifically from PyShark and hopefully configure the setup in a way that makes it as easy as possible.
+Scapy may be a better solution for learners because it is lightweight and has an easier setup. At the same time, it lacks some of the features that PyShark includes. If we want to prioritize these features we could primarily use PyShark and integrate Scapy for packet creation/injection which could be useful for teaching purposes, while configuring the setup of PyShark in a way that makes it as easy as possible.
 
 ## Conclusions
 
