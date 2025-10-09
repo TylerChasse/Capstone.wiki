@@ -5,7 +5,16 @@
  [libcrafter](http://code.google.com/p/libcrafter/) Is a library written primarily in C++. It is able to craft or decode packets of most common network protocols, send them on the wire, capture them and match requests and replies. It also claims "to allow the creation of networking tools in a few lines with an interface very similar to Scrapy". <br/>
 ### PcapPlusPlus
 [PcapPlusPlus](https://pcapplusplus.github.io/) is another C++ library it allows the capturing and sending of network packets. PcapPlusPlus is designed to be efficient and lightweight allowing for fast speeds with minimum system draw. It also has native support for multiple operating systems like windows, Linux, and apple.
+
 ## Rust
+
+### Pcap
+
+Pcap is a packet capturing library that connects Rust to libpcap which is the same library that Wireshark uses. It is cross-platform and would allow for the same capturing functionality as Wireshark. It would require libpcap/WinPcap to be installed which could make installation a little more complicated. This seems like the most comprehensive option for Rust.
+
+### Pnet
+
+Pnet is a Rust library for low-level network packet capturing and construction. It does not include all of the features that libpcap does but it is completely in Rust, which means there aren't any external dependencies that would need to be downloaded separately. It's low-level nature would also mean that more code would need to be written to implement it.
 
 ## Python
 
@@ -17,9 +26,13 @@ Scapy is a cross-platform Python library that enables packet crafting, capturing
 
 PyShark is a cross-platform wrapper around TShark, the command-line engine of Wireshark. This means that it supports the same protocols and features that Wireshark does, but also means that Wireshark/TShark must be installed. This can make the application heavier and possibly allow for more setup complications. PyShark does not allow for packet creation/injection which may be useful for educational purposes and demos.
 
-### Conclusions
+### Scapy vs Pyshark
 
 Scapy may be a better solution for learners because it is lightweight and has an easier setup. It also allows for packet creation/injection which could be useful for teaching purposes. If we find its advanced features to be lacking, we could consider using those tools specifically from PyShark and hopefully configure the setup in a way that makes it as easy as possible.
+
+## Conclusions
+
+
 
 ***
 
