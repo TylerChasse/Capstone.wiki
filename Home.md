@@ -6,3 +6,6 @@
 
 ## Literature Review
 [Topic 1 Review](https://github.com/TylerChasse/Capstone/wiki/Literature-Review)
+
+## Methodology
+[Topic 1 Methodology](https://github.com/TylerChasse/Capstone/wiki/Methodology)
