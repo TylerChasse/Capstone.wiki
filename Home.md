@@ -9,3 +9,10 @@
 
 ## Methodology
 [Topic 1 Methodology](https://github.com/TylerChasse/Capstone/wiki/Methodology)
+
+## Progress Reports
+Progress Report 1 - [Network Setup]()
+
+Progress Report 2 - [Testing]()
+
+Progress Report 3 - [Software Design]()
