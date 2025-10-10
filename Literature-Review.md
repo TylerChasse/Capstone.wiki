@@ -32,7 +32,7 @@ Scapy may be a better solution for learners because it is lightweight and has an
 
 ## Conclusions
 
-
+Python seems like the best option between the three languages because of the ease of implementation in general, and especially for frontend development. When deciding between Scapy and PyShark we have decided to start with PyShark because of its expanded features. There may be times where we decide to implement other libraries like Scapy for performance or specific feature needs.
 
 ***
 
