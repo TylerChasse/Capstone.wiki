@@ -13,6 +13,6 @@
 ## Progress Reports
 Progress Report 1 - [Network Setup](https://github.com/TylerChasse/Capstone/wiki/Progress-Report-1-%E2%80%90-Network-Setup)
 
-Progress Report 2 - [Testing]()
+Progress Report 2 - [Testing](https://github.com/TylerChasse/Capstone/wiki/Progress-Report-2-%E2%80%90-Testing)
 
 Progress Report 3 - [Software Design]()
