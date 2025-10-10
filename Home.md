@@ -11,7 +11,7 @@
 [Topic 1 Methodology](https://github.com/TylerChasse/Capstone/wiki/Methodology)
 
 ## Progress Reports
-Progress Report 1 - [Network Setup]()
+Progress Report 1 - [Network Setup](https://github.com/TylerChasse/Capstone/wiki/Progress-Report-1-%E2%80%90-Network-Setup)
 
 Progress Report 2 - [Testing]()
 
