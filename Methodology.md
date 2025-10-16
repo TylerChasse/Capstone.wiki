@@ -8,9 +8,11 @@ For our network setup we will be using two raspberry pis connected wirelessly ov
 Sending different types of packets from one machine and capturing them on another.
 
 Packet types will include:
--
--
--
+- ARP
+- ICMP
+- TCP
+- UDP
+- 
 
 ## Software Design
 
