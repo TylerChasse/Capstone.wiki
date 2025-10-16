@@ -7,7 +7,7 @@ For our network setup we will be using two Raspberry Pis connected wirelessly ov
 
 For testing the network setup we will send specific packet types from one Raspberry Pi and capture them on another via the Champlain network.
 
-### Packet types:
+### Packet Types
 ARP:
 
 ICMP:
