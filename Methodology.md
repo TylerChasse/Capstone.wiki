@@ -16,4 +16,4 @@ Packet types will include:
 
 ## Software Design
 
-For software design testing we will test what information is outputted by the packet capturing library. We will also test what filtering and other analysis features are available through the library.
+For software design testing we will test how to setup packet capturing and analysis through our network analysis library. We will then test what information is outputted by the library. We will also test what filtering and other analysis features are available through the library.
