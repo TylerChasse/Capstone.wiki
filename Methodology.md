@@ -12,7 +12,7 @@ Packet types will include:
 - ICMP
 - TCP
 - UDP
-- 
+- HTTP
 
 ## Software Design
 
