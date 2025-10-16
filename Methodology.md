@@ -6,3 +6,5 @@ For our network setup we will be using two raspberry pis connected wirelessly ov
 ## Testing
 
 ## Software Design
+
+For software design testing we will test what information is outputted by the packet capturing library. We will also test what filtering and other analysis features are available through the library.
