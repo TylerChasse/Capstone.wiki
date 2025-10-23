@@ -20,7 +20,7 @@ HTTP:
 
 ## Software Design
 
-For software design testing we will test the desired functionalities of our tools as well as the functionalities of our network analysis library, PyShark. We will develop a proof of concept by testing the functionality as well as the performance of these aspects where applicable:
+For software design testing we will test the desired functionalities of our tools as well as the functionalities of our network analysis library, PyShark. We will develop a proof of concept by testing the functionality as well as the performance (where applicable) of these aspects in Python:
 
 ### Interface Detection
 
