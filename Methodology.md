@@ -20,4 +20,10 @@ HTTP:
 
 ## Software Design
 
-For software design testing we will test how to setup packet capturing and analysis through our network analysis library. We will then test what information is outputted by the library. We will also test what filtering and other analysis features are available through the library.
+For software design testing we will test the desired functionalities of our tools as well as the functionalities of our network analysis library, PyShark. We will develop a proof of concept by testing the functionality as well as the performance of these aspects where applicable:
+
+- Interface Detection
+- Packet Capturing
+- Packet Parsing
+- Packet Filtering
+- Packet Export and Import
