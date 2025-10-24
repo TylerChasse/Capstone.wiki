@@ -54,14 +54,43 @@ Capture Packets via pyshark.LiveCapture:
                     # Apply handler with timeout - will stop after 3 seconds
                     capture.apply_on_packets(packet_handler, timeout=3)
 
-This basic packet capture tests capturing for up to three packets for up to three seconds
+This basic packet capture tests capturing for up to three packets. It checks for traffic on each interface for up to three seconds until it finds an interface that is receiving traffic.
 
 ### Packet Parsing
 
+PyShark automatically formats packets into usable Python objects. These objects can be used to easily extract packet information.
 
+Basic Info Parsing:
+
+`packet.number # Packet Sequence Number`
+`packet.length # Total packet size in bytes`
+`packet.sniff_time # Timestamp when captured`
+
+IP Info Parsing:
+
+`packet.ip.src # Source IP`
+`packet.ip.dst # Destination IP`
+
+Transport Info Parsing:
+
+`packet.tcp.srcport # TCP Source Port`
+`packet.tcp.dstport # TCP Destination Port`
+`packet.udp.srcport # UDP Source Port`
+`packet.udp.dstport # UDP Destination Port`
 
 ### Packet Filtering
 
+Packet Protocol Filtering:
+
+`pyshark.LiveCapture(interface=interface_path, display_filter='tcp')`
+
+This runs a PyShark packet capture with the 'tcp' filter.
+
+Packet IP Filtering:
+
+`capture = pyshark.LiveCapture(interface=active_interface['path'], display_filter=f'ip.addr == {target_ip}')`
+
+This runs a PyShark packet capture with a specific IP filter.
 
 ### Packet Export and Import
 
