@@ -1,6 +1,6 @@
 # Software Design
 
-In this progress report we executed the tests in our 'tests' folder in the code section of this repository which were also explained test by test in our Methodology. These tests were run on a windows machine. IP addresses will be omitted from the test results.
+In this progress report we executed the tests from our Software Design Methodology to evaluate the functionality and performance of PyShark and to determine if it will meet our needs. The complete tests can be found in our 'tests' folder in the code section of this repository. These tests were run on a windows machine. IP addresses will be omitted from the test results. Our conclusions follow the test results.
 
 Here are our results:
 
@@ -284,3 +284,7 @@ SUCCESSFULLY CAPTURED ON: Ethernet 3
     Min Latency: 33.48 ms
     Max Latency: 536.32 ms
     Status: ⚠ SLOW (>= 100ms average)
+
+## Conclusions
+
+PyShark meets our needs as it is capable of interface detection, packet capture, packet filtering, packet parsing, and packet import/export. It seems to do so with solid performance in terms of packet capture rate, packet capture stability, filtering performance, and memory usage. Packet processing time could be an area for us to look into improving, whether that is how the library itself is utilized or how the code around it is written.
