@@ -5,7 +5,7 @@ This week we got two Raspberry Pis, connected them to monitors, as well as the C
 
 Network Diagram:
 
-<img width="500" height="300" alt="image" src="https://github.com/user-attachments/assets/ae3945df-8de5-4a63-aeb8-72b9323b9ce6" />
+<img width="750" height="750" alt="Network Diagram" src="https://github.com/user-attachments/assets/b17300b6-e7e1-4b12-bf10-895f85294103" />
 
 
 ## Wifi Adapter + Monitor
