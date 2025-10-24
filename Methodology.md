@@ -63,19 +63,25 @@ PyShark automatically formats packets into usable Python objects. These objects 
 Basic Info Parsing:
 
 `packet.number # Packet Sequence Number`
+
 `packet.length # Total packet size in bytes`
+
 `packet.sniff_time # Timestamp when captured`
 
 IP Info Parsing:
 
 `packet.ip.src # Source IP`
+
 `packet.ip.dst # Destination IP`
 
 Transport Info Parsing:
 
 `packet.tcp.srcport # TCP Source Port`
+
 `packet.tcp.dstport # TCP Destination Port`
+
 `packet.udp.srcport # UDP Source Port`
+
 `packet.udp.dstport # UDP Destination Port`
 
 ### Packet Filtering
