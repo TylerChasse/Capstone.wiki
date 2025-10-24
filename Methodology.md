@@ -26,7 +26,7 @@ For software design testing we will test the desired functionalities of our tool
 
 ### Interface Detection
 
-Detect Interfaces via TShark:
+**Detect Interfaces via TShark:**
 
 `interfaces = subprocess.run(['tshark', '-D'], capture_output=True, text=True, timeout=5)`
 
@@ -34,7 +34,7 @@ PyShark does not have a built in command for detecting interfaces, so we directl
 
 ### Packet Capturing
 
-Capture Packets via pyshark.LiveCapture:
+**Capture Packets via pyshark.LiveCapture:**
 
         for interface_info in self.interfaces:
             interface_path = interface_info['path']
@@ -62,7 +62,7 @@ This basic packet capture tests capturing for up to three packets. It checks for
 
 PyShark automatically formats packets into usable Python objects. These objects can be used to easily extract packet information.
 
-Basic Info Parsing:
+**Basic Info Parsing:**
 
 `packet.number # Packet Sequence Number`
 
@@ -70,13 +70,13 @@ Basic Info Parsing:
 
 `packet.sniff_time # Timestamp when captured`
 
-IP Info Parsing:
+**IP Info Parsing:**
 
 `packet.ip.src # Source IP`
 
 `packet.ip.dst # Destination IP`
 
-Transport Info Parsing:
+**Transport Info Parsing:**
 
 `packet.tcp.srcport # TCP Source Port`
 
@@ -88,13 +88,13 @@ Transport Info Parsing:
 
 ### Packet Filtering
 
-Packet Protocol Filtering:
+**Packet Protocol Filtering:**
 
 `pyshark.LiveCapture(interface=interface_path, display_filter='tcp')`
 
 This runs a PyShark packet capture with the 'tcp' filter.
 
-Packet IP Filtering:
+**Packet IP Filtering:**
 
 `capture = pyshark.LiveCapture(interface=active_interface['path'], display_filter=f'ip.addr == {target_ip}')`
 
@@ -102,21 +102,21 @@ This runs a PyShark packet capture with a specific IP filter.
 
 ### Packet Export and Import
 
-Packet Export:
+**Packet Export:**
 
         with open(self.test_file, 'w') as f:
             json.dump([self.packet_data], f, indent=2)
 
 This exports packets to a JSON file.
 
-Packet Import:
+**Packet Import:**
 
         with open(self.test_file, 'r') as f:
             loaded_data = json.load(f)
 
 This imports a JSON file to intake packets.
 
-Get File Size:
+**Get File Size:**
 
 `file_size = os.path.getsize(self.test_file)`
 
@@ -124,7 +124,7 @@ This gets an imported/exported file's size to ensure the file size stays consist
 
 ### Performance
 
-Packet Capture Rate:
+**Packet Capture Rate:**
 
 capture = pyshark.LiveCapture(interface=self.active_interface['path'])
             packets = []
@@ -150,7 +150,7 @@ capture = pyshark.LiveCapture(interface=self.active_interface['path'])
 
 This tests how many packets per second over a span of 30 seconds.
 
-Packet Processing Latency:
+**Packet Processing Latency:**
 
 processing_time = time.time()
 capture_time = float(packet.sniff_timestamp)
@@ -158,7 +158,7 @@ latency = (processing_time - capture_time) * 1000  # Convert to ms
 
 This tracks how long it takes to process a packet from TShark capture to Python object.
 
-Packet Capture Stability:
+**Packet Capture Stability:**
 
 error_count = [0]
             
@@ -173,6 +173,33 @@ def packet_handler(packet):
 
 This tests to see if a packet was successfully captured by attempting to access fields within the object. If it cannot do this it will cause an exception, adding to the error count.
 
+**Memory Usage:**
 
+process = psutil.Process(os.getpid())
+baseline_memory = process.memory_info().rss / 1024 / 1024  # MB
+
+(Capture packets...)
+
+after_memory = process.memory_info().rss / 1024 / 1024  # MB
+memory_increase = after_memory - baseline_memory
+memory_per_packet = memory_increase / len(packets)
+
+This tests how much memory is used through the packet capturing process and how much memory is used per packet.
+
+**Filter Performance:**
+
+start_time = time.time()
+
+(Capture packets without a filter)
+
+time_no_filter = time.time() - start_time
+
+start_time = time.time()
+
+(Capture packets with a filter)
+
+time_with_filter = time.time() - start_time
+
+This tests how much additional time is used by filtering for specific packets.
 
 
