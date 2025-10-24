@@ -8,7 +8,8 @@ Here are our results:
 
 ### Packet Export
 
-  Original Packet Data:
+Original Packet Data:
+
     Packet Number: 1
     Timestamp: 2025-10-23 22:53:18.685709
     Length: 86 bytes
@@ -20,32 +21,37 @@ Here are our results:
     Destination Port: 5353
 
   Export Status: ✓ Success
+
   File Size: 319 bytes
 
 ### Packet Import
 
   File Size Verification:
+
     Exported File Size: 154 bytes
     Imported File Size: 154 bytes
     Match: ✓
 
   ORIGINAL PACKET:
+
     Packet Number: 1
     Timestamp: 2025-10-23 22:53:30.224890
     Length: 60 bytes
     Layers: ['eth', 'arp']
 
   IMPORTED PACKET:
+
     Packet Number: 1
     Timestamp: 2025-10-23 22:53:30.224890
     Length: 60 bytes
     Layers: ['eth', 'arp']
 
-FIELD-BY-FIELD VERIFICATION:
-  number               ✓ Match
-  timestamp            ✓ Match
-  length               ✓ Match
-  layers               ✓ Match
+  FIELD-BY-FIELD VERIFICATION:
+
+    number               ✓ Match
+    timestamp            ✓ Match
+    length               ✓ Match
+    layers               ✓ Match
 
   Overall Status: ✓ All fields match!
 
@@ -65,38 +71,46 @@ FIELD-BY-FIELD VERIFICATION:
 ## Packet Capture
 
   Trying: Local Area Connection* 5
+
     Path: \Device\NPF_{9FFF2258-15FC-4F78-A2DB-A6785FB80E9B}
     Status: ✗ No traffic detected
 
   Trying: Local Area Connection* 4
+
     Path: \Device\NPF_{6765FD84-914C-4EA7-88BB-646952321AEB}
     Status: ✗ No traffic detected
 
   Trying: Local Area Connection* 3
+
     Path: \Device\NPF_{7081E34B-4F31-43E9-9451-9842EF7A746F}
     Status: ✗ No traffic detected
 
   Trying: Wi-Fi
+
     Path: \Device\NPF_{BCCBDB67-1833-4C11-8519-0F641FF69E15}
     Status: ✗ No traffic detected
 
   Trying: Ethernet 3
+
     Path: \Device\NPF_{487228F2-34B8-49D3-B76E-DA58803B314F}
     Status: ✓ SUCCESS - Captured 3 packet(s)
 
 SUCCESSFULLY CAPTURED ON: Ethernet 3
 
   Captured Packet #1:
+
     Timestamp: 2025-10-23 22:53:46.227751
     Length: 60 bytes
     Layers: [ETH Layer, ARP Layer]
 
   Captured Packet #2:
+
     Timestamp: 2025-10-23 22:53:46.262063
     Length: 60 bytes
     Layers: [ETH Layer, ARP Layer]
 
   Captured Packet #3:
+
     Timestamp: 2025-10-23 22:53:46.333753
     Length: 60 bytes
     Layers: [ETH Layer, REALTEK Layer]
@@ -106,26 +120,33 @@ SUCCESSFULLY CAPTURED ON: Ethernet 3
 ### TCP Filtering
 
   Trying: Local Area Connection* 5
+
     Status: ✗ No TCP traffic
 
   Trying: Local Area Connection* 4
+
     Status: ✗ No TCP traffic
 
   Trying: Local Area Connection* 3
+
     Status: ✗ No TCP traffic
 
   Trying: Wi-Fi
+
     Status: ✗ No TCP traffic
 
   Trying: Ethernet 3
+
     Status: ✓ Found TCP traffic
 
   Filtered Packet #1:
+
     Has TCP: True
     TCP Ports: 443 → 4161
     IP: #### → ####
 
   Filtered Packet #2:
+
     Has TCP: True
     TCP Ports: 4164 → 443
     IP: #### → ####
@@ -133,24 +154,30 @@ SUCCESSFULLY CAPTURED ON: Ethernet 3
 ### IP Filtering
 
   Step 1: Finding an active IP address...
+
     Found IP: #### on Ethernet 3
 
   Step 2: Filtering for IP address ####...
+
     Status: ✓ Successfully filtered
 
   Results:
+
     Target IP: ####
     Packets Found: 3
 
   Packet #1:
+
     IP: #### → ####
     Contains Target IP: ✓
 
   Packet #2:
+
     IP: #### → ####
     Contains Target IP: ✓
 
   Packet #3:
+
     IP: #### → ####
     Contains Target IP: ✓
 
@@ -159,21 +186,30 @@ SUCCESSFULLY CAPTURED ON: Ethernet 3
 ### Basic Packet Info
 
   Packet Number: 1
+
   Packet Length: 56 bytes
+
   Timestamp: 2025-10-23 22:54:49.519174
 
 ### Packet IP Info
 
   Has IP Layer: True
+
   Source IP: ####
+
   Destination IP: ####
+
 
 ### Transport Layer Info
 
   Has TCP Layer: False
+
   Has UDP Layer: True
+
   Protocol: UDP
+
   Source Port: 9999
+
   Destination Port: 9999
 
 ## Performance
@@ -183,6 +219,7 @@ SUCCESSFULLY CAPTURED ON: Ethernet 3
   Interface: Ethernet 3
 
   Results:
+
     Packets Captured: 1541
     Time Elapsed: 30.05 seconds
     Capture Rate: 51.27 packets/second
@@ -195,6 +232,7 @@ SUCCESSFULLY CAPTURED ON: Ethernet 3
   Capturing for 10 seconds...
 
   Results:
+
     Duration: 11.02 seconds
     Packets Captured: 575
     Processing Errors: [0]
@@ -206,14 +244,17 @@ SUCCESSFULLY CAPTURED ON: Ethernet 3
   Interface: Ethernet 3
 
   Test 1: No filter
+
     Packets: 204
     Time: 5.06s
 
   Test 2: With TCP filter
+
     Packets: 11
     Time: 5.06s
 
   Results:
+
     Filter Overhead: 0.1%
     Status: ✓ MINIMAL IMPACT (< 20%)
 
@@ -222,9 +263,11 @@ SUCCESSFULLY CAPTURED ON: Ethernet 3
   Interface: Ethernet 3
 
   Baseline Memory: 97.64 MB
+
   Capturing 50 packets...
 
   Results:
+
     Packets Captured: 711
     Memory After Capture: 115.17 MB
     Memory Increase: 17.53 MB
@@ -236,6 +279,7 @@ SUCCESSFULLY CAPTURED ON: Ethernet 3
   Interface: Ethernet 3
 
   Results (817 packets sampled):
+
     Average Latency: 246.97 ms
     Min Latency: 33.48 ms
     Max Latency: 536.32 ms
