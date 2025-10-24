@@ -3,6 +3,7 @@
 ## Network Setup
 For our network setup we will be using two Raspberry Pis connected wirelessly over the Champlain network. If we cannot get these to work properly or produce good results. We will switch to using a Proxmox environment. This would entail two or more system connected over a LAN. These LAN connections would be wired connections. Hence why we would like to try using the raspberry pis as our environment to start. That way we can try to capture packets over wireless connections first and fall back onto wired connections if we cannot get that to work. 
 
+
 ## Testing
 
 For testing the network setup we will send specific packet types from one Raspberry Pi and capture them on another via the Champlain network.
@@ -17,6 +18,7 @@ TCP:
 UDP:
 
 HTTP:
+
 
 ## Software Design
 
@@ -100,6 +102,77 @@ This runs a PyShark packet capture with a specific IP filter.
 
 ### Packet Export and Import
 
+Packet Export:
+
+        with open(self.test_file, 'w') as f:
+            json.dump([self.packet_data], f, indent=2)
+
+This exports packets to a JSON file.
+
+Packet Import:
+
+        with open(self.test_file, 'r') as f:
+            loaded_data = json.load(f)
+
+This imports a JSON file to intake packets.
+
+Get File Size:
+
+`file_size = os.path.getsize(self.test_file)`
+
+This gets an imported/exported file's size to ensure the file size stays consistent.
 
 ### Performance
+
+Packet Capture Rate:
+
+capture = pyshark.LiveCapture(interface=self.active_interface['path'])
+            packets = []
+            
+            start_time = time.time()
+            
+            def packet_handler(packet):
+                packets.append(packet)
+            
+            try:
+                capture.apply_on_packets(packet_handler, timeout=30)
+            except:
+                pass
+            
+            end_time = time.time()
+            capture.close()
+            
+            elapsed_time = end_time - start_time
+            packets_captured = len(packets)
+            
+            if packets_captured > 0:
+                packets_per_second = packets_captured / elapsed_time
+
+This tests how many packets per second over a span of 30 seconds.
+
+Packet Processing Latency:
+
+processing_time = time.time()
+capture_time = float(packet.sniff_timestamp)
+latency = (processing_time - capture_time) * 1000  # Convert to ms
+
+This tracks how long it takes to process a packet from TShark capture to Python object.
+
+Packet Capture Stability:
+
+error_count = [0]
+            
+def packet_handler(packet):
+   try:
+         # Try to access packet attributes
+         _ = packet.number
+         _ = packet.length
+         packets.append(packet)
+   except Exception:
+         error_count[0] += 1
+
+This tests to see if a packet was successfully captured by attempting to access fields within the object. If it cannot do this it will cause an exception, adding to the error count.
+
+
+
 
