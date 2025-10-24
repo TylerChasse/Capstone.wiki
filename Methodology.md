@@ -24,15 +24,47 @@ For software design testing we will test the desired functionalities of our tool
 
 ### Interface Detection
 
+Detect Interfaces via TShark:
+
+`interfaces = subprocess.run(['tshark', '-D'], capture_output=True, text=True, timeout=5)`
+
+PyShark does not have a built in command for detecting interfaces, so we directly use TShark to do so.
 
 ### Packet Capturing
 
+Capture Packets via pyshark.LiveCapture:
+
+        for interface_info in self.interfaces:
+            interface_path = interface_info['path']
+            interface_name = interface_info['name']
+
+            try:
+                capture = pyshark.LiveCapture(interface=interface_path)
+                packets = []
+                packet_limit = [False]
+
+                def packet_handler(packet):
+                    """Collect packets until we have enough"""
+                    if not packet_limit[0]:  # Only collect if we haven't hit limit
+                        packets.append(packet)
+                        if len(packets) >= 3:
+                            packet_limit[0] = True  # Signal we have enough
+
+                try:
+                    # Apply handler with timeout - will stop after 3 seconds
+                    capture.apply_on_packets(packet_handler, timeout=3)
+
+This basic packet capture tests capturing for up to three packets for up to three seconds
 
 ### Packet Parsing
+
 
 
 ### Packet Filtering
 
 
 ### Packet Export and Import
+
+
+### Performance
 
