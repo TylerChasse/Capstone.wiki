@@ -120,27 +120,27 @@ This gets an imported/exported file's size to ensure the file size stays consist
 
 **Packet Capture Rate:**
 
-            capture = pyshark.LiveCapture(interface=self.active_interface['path'])
-            packets = []
+      capture = pyshark.LiveCapture(interface=self.active_interface['path'])
+      packets = []
+      
+      start_time = time.time()
             
-            start_time = time.time()
+      def packet_handler(packet):
+          packets.append(packet)
             
-            def packet_handler(packet):
-                packets.append(packet)
+      try:
+          capture.apply_on_packets(packet_handler, timeout=30)
+      except:
+          pass
+      
+      end_time = time.time()
+      capture.close()
             
-            try:
-                capture.apply_on_packets(packet_handler, timeout=30)
-            except:
-                pass
-            
-            end_time = time.time()
-            capture.close()
-            
-            elapsed_time = end_time - start_time
-            packets_captured = len(packets)
-            
-            if packets_captured > 0:
-                packets_per_second = packets_captured / elapsed_time
+      elapsed_time = end_time - start_time
+      packets_captured = len(packets)
+      
+      if packets_captured > 0:
+          packets_per_second = packets_captured / elapsed_time
 
 This tests how many packets per second over a span of 30 seconds.
 
