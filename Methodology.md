@@ -28,7 +28,7 @@ For software design testing we will test the desired functionalities of our tool
 
 **Detect Interfaces via TShark:**
 
-`interfaces = subprocess.run(['tshark', '-D'], capture_output=True, text=True, timeout=5)`
+      interfaces = subprocess.run(['tshark', '-D'], capture_output=True, text=True, timeout=5)
 
 PyShark does not have a built in command for detecting interfaces, so we directly use TShark to do so.
 
@@ -64,39 +64,33 @@ PyShark automatically formats packets into usable Python objects. These objects 
 
 **Basic Info Parsing:**
 
-`packet.number # Packet Sequence Number`
-
-`packet.length # Total packet size in bytes`
-
-`packet.sniff_time # Timestamp when captured`
-
+      packet.number # Packet Sequence Number
+      packet.length # Total packet size in bytes
+      packet.sniff_time # Timestamp when captured
+ 
 **IP Info Parsing:**
 
-`packet.ip.src # Source IP`
-
-`packet.ip.dst # Destination IP`
+      packet.ip.src # Source IP
+      packet.ip.dst # Destination IP
 
 **Transport Info Parsing:**
 
-`packet.tcp.srcport # TCP Source Port`
-
-`packet.tcp.dstport # TCP Destination Port`
-
-`packet.udp.srcport # UDP Source Port`
-
-`packet.udp.dstport # UDP Destination Port`
+      packet.tcp.srcport # TCP Source Port
+      packet.tcp.dstport # TCP Destination Port
+      packet.udp.srcport # UDP Source Port
+      packet.udp.dstport # UDP Destination Port
 
 ### Packet Filtering
 
 **Packet Protocol Filtering:**
 
-`pyshark.LiveCapture(interface=interface_path, display_filter='tcp')`
+      pyshark.LiveCapture(interface=interface_path, display_filter='tcp')
 
 This runs a PyShark packet capture with the 'tcp' filter.
 
 **Packet IP Filtering:**
 
-`capture = pyshark.LiveCapture(interface=active_interface['path'], display_filter=f'ip.addr == {target_ip}')`
+      capture = pyshark.LiveCapture(interface=active_interface['path'], display_filter=f'ip.addr == {target_ip}')
 
 This runs a PyShark packet capture with a specific IP filter.
 
@@ -118,7 +112,7 @@ This imports a JSON file to intake packets.
 
 **Get File Size:**
 
-`file_size = os.path.getsize(self.test_file)`
+      file_size = os.path.getsize(self.test_file)
 
 This gets an imported/exported file's size to ensure the file size stays consistent.
 
@@ -152,53 +146,50 @@ This tests how many packets per second over a span of 30 seconds.
 
 **Packet Processing Latency:**
 
-`processing_time = time.time()`
-`capture_time = float(packet.sniff_timestamp)`
-`latency = (processing_time - capture_time) * 1000  # Convert to ms`
+      processing_time = time.time()
+      capture_time = float(packet.sniff_timestamp)
+      latency = (processing_time - capture_time) * 1000  # Convert to ms
 
 This tracks how long it takes to process a packet from TShark capture to Python object.
 
 **Packet Capture Stability:**
 
-`error_count = [0]`
-            
-`def packet_handler(packet):`
-   `try:`
-         `# Try to access packet attributes`
-         `_ = packet.number`
-         `_ = packet.length`
-         `packets.append(packet)`
-   `except Exception:`
-         `error_count[0] += 1`
+      error_count = [0]
+                  
+      def packet_handler(packet):
+         try:
+               # Try to access packet attributes
+               _ = packet.number
+               _ = packet.length
+               packets.append(packet)
+         except Exception:
+               error_count[0] += 1
 
 This tests to see if a packet was successfully captured by attempting to access fields within the object. If it cannot do this it will cause an exception, adding to the error count.
 
 **Memory Usage:**
 
-`process = psutil.Process(os.getpid())`
-`baseline_memory = process.memory_info().rss / 1024 / 1024  # MB`
+      process = psutil.Process(os.getpid())
+      baseline_memory = process.memory_info().rss / 1024 / 1024  # MB
 
-`(Capture packets...)`
+      (Capture packets...)
 
-`after_memory = process.memory_info().rss / 1024 / 1024  # MB`
-`memory_increase = after_memory - baseline_memory`
-`memory_per_packet = memory_increase / len(packets)`
+      after_memory = process.memory_info().rss / 1024 / 1024  # MB
+      memory_increase = after_memory - baseline_memory
+      memory_per_packet = memory_increase / len(packets)
 
 This tests how much memory is used through the packet capturing process and how much memory is used per packet.
 
 **Filter Performance:**
 
-`start_time = time.time()`
+      start_time = time.time()
+      (Capture packets without a filter)
+      time_no_filter = time.time() - start_time
+      start_time = time.time()
 
-`(Capture packets without a filter)`
+      (Capture packets with a filter)
 
-`time_no_filter = time.time() - start_time`
-
-`start_time = time.time()`
-
-`(Capture packets with a filter)`
-
-`time_with_filter = time.time() - start_time`
+      time_with_filter = time.time() - start_time
 
 This tests how much additional time is used by filtering for specific packets.
 
