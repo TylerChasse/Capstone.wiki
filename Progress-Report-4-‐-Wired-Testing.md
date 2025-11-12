@@ -29,4 +29,6 @@ Result:
 
 ### HTTP
 
+wget google.com
+
 Result:
