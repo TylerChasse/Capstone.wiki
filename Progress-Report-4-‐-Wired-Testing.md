@@ -32,3 +32,13 @@ Result:
 wget google.com
 
 Result:
+`[Packet #1] Time: 2025-11-12 15:31:35.232048 | Length: 191 bytes
+  IP: 184.171.155.182 → 172.217.165.142
+  Protocol: TCP | Ports: 35630 → 80
+  Application: HTTP
+    URI: /`
+
+`[Packet #2] Time: 2025-11-12 15:31:35.313529 | Length: 839 bytes
+  IP: 172.217.165.142 → 184.171.155.182
+  Protocol: TCP | Ports: 80 → 35630
+  Application: HTTP`
