@@ -10,7 +10,8 @@
 ### ICMP
 ping command from laptop directly to Raspberry Pi IP address
 
-Result:
+Result:`[Packet #20] Time: 2025-11-12 15:02:21.690338 | Length: 74 bytes
+  IP: 184.171.155.182 → 184.171.155.194`
 
 
 ### ARP
