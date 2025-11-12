@@ -23,8 +23,10 @@ Result:
 Result: 
 
 ### UDP
-
-Result:
+Multicast DNS that allows devices to find each other without a central DNS server
+Result:`[Packet #1] Time: 2025-11-12 15:36:06.536996 | Length: 95 bytes
+  IP: 184.171.155.120 → 224.0.0.251
+  Protocol: UDP | Ports: 5353 → 5353`
 
 
 ### HTTP
