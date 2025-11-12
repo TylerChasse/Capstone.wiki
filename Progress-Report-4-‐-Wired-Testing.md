@@ -19,8 +19,12 @@ Result:`[Packet #20] Time: 2025-11-12 15:02:21.690338 | Length: 74 bytes
 Result:
 
 ### TCP
-
-Result: 
+Using the command line tool wget on the URL google.com
+Result: `[Packet #1] Time: 2025-11-12 15:31:35.232048 | Length: 191 bytes
+  IP: 184.171.155.182 → 172.217.165.142
+  Protocol: TCP | Ports: 35630 → 80
+  Application: HTTP
+    URI: /`
 
 ### UDP
 Multicast DNS that allows devices to find each other without a central DNS server
