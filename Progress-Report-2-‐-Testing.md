@@ -13,12 +13,12 @@ Testing will be done on one of the raspberry pis. The raspberry pi that will be 
 
 | Packet | Sender | Receiver | Capture |
 | :------: | :------: | :------: | :------: |
-| IMCP | Pi2 | Pi1 | Pi1 |
+| ICMP | Pi2 | Pi1 | Pi1 |
 | ARP | Pi2 | Pi1 | Pi1 |
 | UDP | Pi2 | Pi1 | Pi1 |
 | TCP | Pi2 | Pi1 | Pi1 |
 | HTTP Request | Pi2 | Webpage | Pi1 |
-| IMCP | Pi2 | Pi1 | Win Laptop |
+| ICMP | Pi2 | Pi1 | Win Laptop |
 | ARP | Pi2 | Pi1 | Win Laptop |
 | UDP | Pi2 | Pi1 | Win Laptop |
 | TCP | Pi2 | Pi1 | Win Laptop |
