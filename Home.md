@@ -16,3 +16,5 @@ Progress Report 1 - [Network Setup](https://github.com/TylerChasse/Capstone/wiki
 Progress Report 2 - [Testing](https://github.com/TylerChasse/Capstone/wiki/Progress-Report-2-%E2%80%90-Testing)
 
 Progress Report 3 - [Software Design](https://github.com/TylerChasse/Capstone/wiki/Progress-Report-3-%E2%80%90-Software-Design)
+
+Progress Report 4 - [Wired Testing]
