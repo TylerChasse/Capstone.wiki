@@ -25,7 +25,7 @@ Result:
 
 ### TCP
 
-A Scapy Python script ran on the laptop that generated TCP packets.
+A Scapy Python script ran on the laptop that sent TCP packets to the Raspberry Pi IP.
 
 Result:
 
@@ -35,7 +35,7 @@ Result:
 
 ### UDP
 
-A Scapy Python script ran on the laptop that generated UDP packets.
+A Scapy Python script ran on the laptop that sent UDP packets to the Raspberry Pi IP.
 
 Result:
 
@@ -46,7 +46,7 @@ Result:
 
 ### HTTP
 
-A Scapy Python script ran on the laptop that generated HTTP packets.
+A Scapy Python script ran on the laptop that sent HTTP packets to the Raspberry Pi IP.
 
 Result:
 
