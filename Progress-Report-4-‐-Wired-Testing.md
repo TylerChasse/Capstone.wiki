@@ -21,7 +21,7 @@ Result:
 
 ### ARP
 
-Result:
+We had difficulties capturing ARP packets on the Raspberry Pi. Further analysis needs to be done to determine if this issue was caused by our packet sending script or our packet capturing tool.
 
 ### TCP
 
