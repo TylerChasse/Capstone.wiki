@@ -1,8 +1,16 @@
 # Methods and Experiments for Educational Network Analyzer
 
 ## Network Setup
-For our network setup we will be using two Raspberry Pis connected wirelessly over the Champlain network. If we cannot get these to work properly or produce good results. We will switch to using a Proxmox environment. This would entail two or more system connected over a LAN. These LAN connections would be wired connections. Hence why we would like to try using the raspberry pis as our environment to start. That way we can try to capture packets over wireless connections first and fall back onto wired connections if we cannot get that to work. 
 
+For network setup, at least two devices must be connected to the same network. The receiving device must be connected via ethernet, unless a proper WiFi adapter is connected. In our case, we connected to Raspberry Pis via ethernet to a common network as well as a Windows laptop, connected wirelessly. We primarily used one of the Raspberry Pis to capture packets and the Windows laptop to send them. 
+
+Network Diagram:
+
+<img width="750" height="750" alt="Network Diagram" src="https://github.com/user-attachments/assets/b17300b6-e7e1-4b12-bf10-895f85294103" />
+
+## Software Setup
+
+For software setup, 
 
 ## Testing
 
