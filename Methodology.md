@@ -42,22 +42,58 @@ For packet sending and generation, we created a Python script that uses Scapy. T
 3. Download 'packet_sender.py' from our repository and store it in your previously chosen directory.
 4. Run the script via this command: 'python packet_sender.py'.
 
-Now you should be able to send packets from one machine via 
+Now you should be able to send packets from one machine via the Scapy script, and receive them via the GUI tool launched from the PyShark script.
 
 ## Testing
 
-For testing the network setup we will send specific packet types from one Raspberry Pi and capture them on another via the Champlain network.
+Once the network and software setups are complete. Testing for sending and receiving different types of packets can begin. The following methods allow you to send packets from machine via command line or Scapy methods, and receive them via the packet capturing tool.
 
-### Packet Types
-ARP:
+### ICMP
 
-ICMP:
+A ping command from the sending device directly to the receiving device's IP address
 
-TCP:
+Example result within the GUI tool:
 
-UDP:
+    [Packet #20] Time: 2025-11-12 15:02:21.690338 | Length: 74 bytes
+       IP: ***.***.***.*** → ***.***.***.***
 
-HTTP:
+### TCP
+
+The Scapy Python script ran on the sending device that sent TCP packets to the receiving device's IP.
+
+Example result within the GUI tool:
+
+    [Packet #1] Time: 2025-11-12 15:49:27.726435 | Length: 60 bytes
+       IP: ***.***.***.*** → ***.***.***.***
+       Protocol: TCP | Ports: 20 → 80
+
+### UDP
+
+The Scapy Python script ran on the sending device that sent UDP packets to the receiving device's IP.
+
+Example result within the GUI tool:
+
+    [Packet #2] Time: 2025-11-12 15:49:27.727990 | Length: 60 bytes
+       IP: ***.***.***.*** → ***.***.***.***
+       Protocol: UDP | Ports: 53 → 53
+       Application: DNS
+
+### HTTP
+
+The Scapy Python script ran on the sending device that sent HTTP packets to the receiving device's IP.
+
+Example result within the GUI tool:
+
+    [Packet #1] Time: 2025-11-12 15:31:35.232048 | Length: 191 bytes
+      IP: ***.***.***.*** → ***.***.***.***
+      Protocol: TCP | Ports: 35630 → 80
+      Application: HTTP
+      URI: /
+
+    [Packet #2] Time: 2025-11-12 15:31:35.313529 | Length: 839 bytes
+      IP: ***.***.***.*** → ***.***.***.***
+      Protocol: TCP | Ports: 80 → 35630
+      Application: HTTP
 
 
 ## Software Design
