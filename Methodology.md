@@ -46,7 +46,7 @@ Now you should be able to send packets from one machine via the Scapy script, an
 
 ## Testing
 
-Once the network and software setups are complete. Testing for sending and receiving different types of packets can begin. The following methods allow you to send packets from machine via command line or Scapy methods, and receive them via the packet capturing tool.
+Once the network and software setups are complete. Testing for sending and receiving different types of packets can begin. The following methods allow you to send packets from machine via command line or Scapy methods, and receive them via the packet capturing tool. Having the IP addresses of both the sending and receiving devices is recommended. When sending packets via the Scapy script (packet_sender.py), at the bottom of the file, input the receiving device's IP as the 'target'. When receiving packets via the packet capture GUI tool (packet_capture_gui.py), filter by protocol and the sender IP like so: 'protocol and ip.addr == sender IP' (replace 'protocol' and 'sender IP' as needed).
 
 ### ICMP
 
@@ -59,7 +59,7 @@ Example result within the GUI tool:
 
 ### TCP
 
-The Scapy Python script ran on the sending device that sent TCP packets to the receiving device's IP.
+The Scapy Python script running on the sending device that sends TCP packets to the receiving device's IP.
 
 Example result within the GUI tool:
 
@@ -69,7 +69,7 @@ Example result within the GUI tool:
 
 ### UDP
 
-The Scapy Python script ran on the sending device that sent UDP packets to the receiving device's IP.
+The Scapy Python script running on the sending device that sends UDP packets to the receiving device's IP.
 
 Example result within the GUI tool:
 
@@ -80,7 +80,7 @@ Example result within the GUI tool:
 
 ### HTTP
 
-The Scapy Python script ran on the sending device that sent HTTP packets to the receiving device's IP.
+The Scapy Python script running on the sending device that sends HTTP packets to the receiving device's IP.
 
 Example result within the GUI tool:
 
@@ -98,7 +98,8 @@ Example result within the GUI tool:
 
 ## Software Design
 
-For software design testing we will test the desired functionalities of our tools as well as the functionalities of our network analysis library, PyShark. We will develop a proof of concept by testing the functionality as well as the performance (where applicable) for the following aspects of the tool. These tests have been designed in Python and the complete versions can be found within the 'tests' folder in the code section of this repository. All of these tests require PyShark to be installed and imported. 
+For software design testing the following tests were run to test the desired functionalities of the packet capturing tool as well as the functionalities of the network analysis library, PyShark. These tests show a proof of concept by testing the functionality as well as the performance (where applicable) for the following aspects of the tool. These tests have been designed in Python and the complete versions can be found within the 'tests' folder in the code section of our repository. All of these tests require Python and Wireshark to be installed, as well as PyShark to be installed and imported (see Packet Capturing Software Setup above). 
+
 
 ### Interface Detection
 
@@ -106,7 +107,8 @@ For software design testing we will test the desired functionalities of our tool
 
       interfaces = subprocess.run(['tshark', '-D'], capture_output=True, text=True, timeout=5)
 
-PyShark does not have a built in command for detecting interfaces, so we directly use TShark to do so.
+PyShark does not have a built in command for detecting interfaces, so TShark was directly used to do so.
+
 
 ### Packet Capturing
 
@@ -134,6 +136,7 @@ PyShark does not have a built in command for detecting interfaces, so we directl
 
 This basic packet capture tests capturing for up to three packets. It checks for traffic on each interface for up to three seconds until it finds an interface that is receiving traffic.
 
+
 ### Packet Parsing
 
 PyShark automatically formats packets into usable Python objects. These objects can be used to easily extract packet information.
@@ -156,6 +159,7 @@ PyShark automatically formats packets into usable Python objects. These objects 
       packet.udp.srcport # UDP Source Port
       packet.udp.dstport # UDP Destination Port
 
+
 ### Packet Filtering
 
 **Packet Protocol Filtering:**
@@ -169,6 +173,7 @@ This runs a PyShark packet capture with the 'tcp' filter.
       capture = pyshark.LiveCapture(interface=active_interface['path'], display_filter=f'ip.addr == {target_ip}')
 
 This runs a PyShark packet capture with a specific IP filter.
+
 
 ### Packet Export and Import
 
@@ -190,7 +195,8 @@ This imports a JSON file to intake packets.
 
       file_size = os.path.getsize(self.test_file)
 
-This gets an imported/exported file's size to ensure the file size stays consistent.
+This gets an imported/exported file's size to ensure the file size stays consistent between upload and download.
+
 
 ### Performance
 
@@ -218,7 +224,7 @@ This gets an imported/exported file's size to ensure the file size stays consist
       if packets_captured > 0:
           packets_per_second = packets_captured / elapsed_time
 
-This tests how many packets per second over a span of 30 seconds.
+This tests how many packets per second were captured over a span of 30 seconds.
 
 **Packet Processing Latency:**
 
@@ -226,7 +232,7 @@ This tests how many packets per second over a span of 30 seconds.
       capture_time = float(packet.sniff_timestamp)
       latency = (processing_time - capture_time) * 1000  # Convert to ms
 
-This tracks how long it takes to process a packet from TShark capture to Python object.
+This tracks how long it takes to process a packet, from TShark capture to Python object.
 
 **Packet Capture Stability:**
 
