@@ -6,11 +6,34 @@ For network setup, at least two devices must be connected to the same network. T
 
 Network Diagram:
 
-<img width="750" height="750" alt="Network Diagram" src="https://github.com/user-attachments/assets/b17300b6-e7e1-4b12-bf10-895f85294103" />
+<img width="650" height="450" alt="Network Diagram" src="https://github.com/user-attachments/assets/b17300b6-e7e1-4b12-bf10-895f85294103" />
 
 ## Software Setup
 
-For software setup, 
+### Packet Capturing
+
+For receiving network packets, we setup of a basic packet sniffer using PyShark. This is a Python script that opens a GUI that allows the user to start capturing packets on their selected interface, with filtering by IP and packet type available. This script is located in the 'Code' section of the repository and is named 'packet_capture_gui.py'. Before using this script, Python and Wireshark must first be installed and configured. The following is a step-by-step guide for the complete process.
+
+1. Install Python (https://www.python.org/downloads/)<br>
+   a. Within the installer, check 'Add Python to PATH' when given the option.
+2. Install Wireshark (https://www.wireshark.org/download.html)<br>
+  a. Within the installer, ensure 'TShark' and 'Npcap' are selected within the installed components section.<br>
+  b. After installation, add Wireshark to System PATH.
+3. Download 'packet_capture_gui.py' from our repository and store it in a directory of your choice.
+4. Create and activate a Python Virtual Environment within this directory. (Guide)[https://realpython.com/python-virtual-environments-a-primer/]
+5. Once in your virtual environment, run this command: 'pip install pyshark'.
+6. Now you should be able to run the script via this command: 'python packet_capture_gui.py'<br>
+  a. Note: If you run into issues, try running your terminal as administrator before running the script.<br>
+
+<img width="742" height="463" alt="Packet Capture GUI" src="https://github.com/user-attachments/assets/75ec8d41-6360-4e25-9cc5-8f8d51dc8088" /><br>
+
+7. Select your currently in use network interface.
+8. Adjust any parameters and apply and filters as needed.
+9. Start Capture.
+
+
+
+### Packet Sending
 
 ## Testing
 
