@@ -30,7 +30,7 @@ For receiving network packets, we setup a basic packet sniffer using PyShark. Th
 <img width="742" height="463" alt="Packet Capture GUI" src="https://github.com/user-attachments/assets/75ec8d41-6360-4e25-9cc5-8f8d51dc8088" /><br>
 
 7. Select your currently in-use network interface.
-8. Adjust any parameters and apply and filters as needed.
+8. Adjust any parameters and apply filters as needed.
 9. Start Capture.
 
 ### Packet Sending
